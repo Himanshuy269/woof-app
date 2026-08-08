@@ -9,11 +9,11 @@ import androidx.compose.ui.unit.sp
 import com.example.woof.R
 
 val AbrilFatface=FontFamily(
-    Font(R.font.Abril_Fatface_Regular)
+    Font(R.font.abril_fatface_regular)
 )
 val Montserrat=FontFamily(
-    Font(R.font.Montserrat_Regular),
-    Font(R.font.Montserrat_Bold,FontWeight.Bold)
+    Font(R.font.montserrat_regular),
+    Font(R.font.montserrat_bold,FontWeight.Bold)
 )
 val Typography = Typography(
     displayLarge = TextStyle(
