@@ -58,6 +58,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.modifier.modifierLocalProvider
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -128,19 +130,31 @@ fun DogItem(
     dog: Dog,
     modifier: Modifier = Modifier
 ) {
-    var expanded by remember {mutableStateOf(false)}
-    Card(modifier=modifier){
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(dimensionResource(R.dimen.padding_small))
-        ) {
-            DogIcon(dog.imageResourceId)
-            DogInformation(dog.name, dog.age)
-            Spacer(modifier=Modifier.weight(1f))
-            DogItemButton(
-                expanded = expanded,
-                onClick={/*TODO*/}
+    var expanded by remember { mutableStateOf(false) }
+    Card(modifier = modifier) {
+        Column(modifier = modifier) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(dimensionResource(R.dimen.padding_small))
+            ) {
+                DogIcon(dog.imageResourceId)
+                DogInformation(dog.name, dog.age)
+                Spacer(modifier = Modifier.weight(1f))
+                DogItemButton(
+                    expanded = expanded,
+                    onClick = {/*TODO*/ }
+                )
+            }
+            DogHobby(
+                dog.hobbies,
+                modifier=Modifier.padding(
+                   start=dimensionResource(R.dimen.padding_small),
+                    end=dimensionResource(R.dimen.padding_medium),
+                    top=dimensionResource(R.dimen.padding_small),
+                    bottom = dimensionResource(R.dimen.padding_medium)
+
+                )
             )
         }
     }
@@ -211,6 +225,24 @@ fun DogInformation(
         )
         Text(
             text = stringResource(R.string.years_old, dogAge),
+            style=MaterialTheme.typography.bodyLarge
+        )
+    }
+}
+@Composable
+fun DogHobby(
+    @StringRes dogHobby: Int,
+        modifier: Modifier= Modifier
+){
+    Column(
+        modifier=modifier
+    ){
+        Text(
+            text=stringResource(R.string.about),
+            style=MaterialTheme.typography.labelSmall
+        )
+        Text(
+            text=stringResource(dogHobby),
             style=MaterialTheme.typography.bodyLarge
         )
     }
